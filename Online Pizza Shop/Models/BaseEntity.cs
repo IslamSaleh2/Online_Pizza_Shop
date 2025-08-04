@@ -3,10 +3,10 @@
     public class BaseEntity
     {
         public int Id { get; set; }
-        public DateTime CreatedOn { get; set; }
-        public string CreatedBy { get; set; }
-        public DateTime ModifiedOn { get; set; }
-        public string ModifiedBy { get; set; }
+        public  DateTime CreatedOn { get; private set; } = DateTime.Now;
+        public string CreatedBy { get; set; } = "Islam";
+        public DateTime? ModifiedOn { get; set; } = DateTime.Now;
+        public string ModifiedBy { get; set; } = "Islam";
 
     }
 }

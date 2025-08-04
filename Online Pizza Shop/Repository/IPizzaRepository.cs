@@ -1,14 +1,15 @@
-﻿using Online_Pizza_Shop.Models;
+﻿using Online_Pizza_Shop.DTOs;
+using Online_Pizza_Shop.Models;
 
 namespace Online_Pizza_Shop.Repository
 {
-    public interface IPizzaRepository
+    public interface IPizzaRepository<T> where T : class
     {
-        public List<Pizza> GetAllPizzas();
-        public Pizza GetPizzaByID(int id);
-        public Pizza GetPizzaByName(string name);
-        public void InsertPizza(Pizza _pizza);
-        public void UpdatePizza(Pizza _pizza);
-        public void DeletePizza(int id);
+        Task<List<T>> GetAllPizzasAsync();
+        Task<T?> GetPizzaByIdAsync(int id);
+        Task<T?> GetPizzaByNameAsync(string name);
+        Task<T> AddPizzaAsync(T pizzaDto);
+        Task<bool> UpdatePizzaAsync(int id, T pizzaDto);
+        Task<bool> DeletePizzaAsync(int id);
     }
 }

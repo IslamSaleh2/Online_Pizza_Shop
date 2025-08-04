@@ -39,7 +39,8 @@ namespace Online_Pizza_Shop.Migrations
 
                     b.Property<string>("Description")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
 
                     b.Property<string>("ModifiedBy")
                         .IsRequired()
@@ -50,7 +51,8 @@ namespace Online_Pizza_Shop.Migrations
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.HasKey("Id");
 
@@ -77,7 +79,8 @@ namespace Online_Pizza_Shop.Migrations
 
                     b.Property<string>("Description")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
 
                     b.Property<string>("ModifiedBy")
                         .IsRequired()
@@ -88,7 +91,8 @@ namespace Online_Pizza_Shop.Migrations
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.Property<decimal>("Price")
                         .HasColumnType("decimal(18,2)");
@@ -97,7 +101,7 @@ namespace Online_Pizza_Shop.Migrations
 
                     b.HasIndex("CategoriesId");
 
-                    b.ToTable("pizzas");
+                    b.ToTable("Pizza");
                 });
 
             modelBuilder.Entity("Online_Pizza_Shop.Models.Pizza", b =>
