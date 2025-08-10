@@ -8,6 +8,11 @@ namespace Online_Pizza_Shop.Context
         public PizzaShopContext(DbContextOptions options):base(options) { }
 
         public DbSet<Pizza> Pizzas { get; set; }
-        public DbSet<Online_Pizza_Shop.Models.Categories> Categories { get; set; } = default!;
+        public DbSet<Categories> Categories { get; set; }
+
+        public DbSet<ShoppingCartItem> ShoppingCartItems { get; set; }
+
+        public DbSet<Order> Orders { get; set; }
+        public DbSet<OrderDetail> OrderDetails { get; set; }
     }
 }

@@ -9,19 +9,18 @@ using Online_Pizza_Shop.Repository;
 
 namespace Online_Pizza_Shop.Services
 {
-    public class PizzaService<T> : IPizzaRepository<T> where T : class
+    public class PizzaService : IPizzaRepository
     {
         private readonly PizzaShopContext _context;
         private readonly IPizzaPriceCalculator _priceCalculator;
-        private readonly IMapper _mapper;
-        public PizzaService(PizzaShopContext pizzaShopContext, IPizzaPriceCalculator priceCalculator, IMapper mapper)
+
+        public PizzaService(PizzaShopContext pizzaShopContext, IPizzaPriceCalculator priceCalculator)
         {
             _context = pizzaShopContext;
             _priceCalculator = priceCalculator;
-            _mapper = mapper;
         }
 
-        public async Task<List<T>> GetAllPizzasAsync()
+        public async Task<List<PizzaDataDto>> GetAllPizzasAsync()
         {
             var pizzas = await _context.Pizzas
                 .Include(p => p.Category)
@@ -30,7 +29,7 @@ namespace Online_Pizza_Shop.Services
             return pizzas.Select(MapToDto).ToList();
         }
 
-        public async Task<T?> GetPizzaByIdAsync(int id)
+        public async Task<PizzaDataDto?> GetPizzaByIdAsync(int id)
         {
             var pizza = await _context.Pizzas
                 .Include(p => p.Category)
@@ -39,7 +38,7 @@ namespace Online_Pizza_Shop.Services
             return pizza == null ? null : MapToDto(pizza);
         }
 
-        public async Task<T?> GetPizzaByNameAsync(string name)
+        public async Task<PizzaDataDto?> GetPizzaByNameAsync(string name)
         {
             var pizza = await _context.Pizzas
                 .Include(p => p.Category)
@@ -48,7 +47,7 @@ namespace Online_Pizza_Shop.Services
             return pizza == null ? null : MapToDto(pizza);
         }
 
-        public async Task<T> AddPizzaAsync(T pizzaDto)
+        public async Task<PizzaDataDto> AddPizzaAsync(PizzaDataDto pizzaDto)
         {
             var pizza = new Pizza
             {
@@ -64,7 +63,7 @@ namespace Online_Pizza_Shop.Services
             return MapToDto(pizza);
         }
 
-        public async Task<bool> UpdatePizzaAsync(int id, T pizzaDto)
+        public async Task<bool> UpdatePizzaAsync(int id, PizzaDataDto pizzaDto)
         {
             var pizza = await _context.Pizzas.FindAsync(id);
             if (pizza == null) return false;
@@ -101,11 +100,11 @@ namespace Online_Pizza_Shop.Services
                 PriceLargeSize = prices["Large"],
                 ExtraLargePrice = prices["Extra-Large"],
                 Description = pizza.Description,
-                Category = pizza.Category?.Name,
+                CategoryName = pizza.Category?.Name,
                 CategoriesId = pizza.CategoriesId
             };
         }
 
-        
+
     }
 }

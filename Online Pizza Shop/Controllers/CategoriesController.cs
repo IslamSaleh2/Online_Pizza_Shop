@@ -16,18 +16,18 @@ namespace Online_Pizza_Shop.Controllers
     [ApiController]
     public class CategoriesController : ControllerBase
     {
-        private readonly IPizzaRepository<CategoryDataDto> _pizzaRepository;
+        private readonly ICategoryRepository _categoryRepository;
 
-        public CategoriesController(IPizzaRepository<CategoryDataDto> pizzaRepository)
+        public CategoriesController(ICategoryRepository categoryRepository)
         {
-            _pizzaRepository = pizzaRepository;
+            _categoryRepository = categoryRepository;
         }
 
         // GET: api/Categories
         [HttpGet]
         public async Task<ActionResult<IEnumerable<Categories>>> GetCategories()
         {
-            var Categories = await _pizzaRepository.GetAllPizzasAsync();
+            var Categories = await _categoryRepository.GetAllCategoriesAsync();
             if (Categories.Count == 0)
                 return NotFound("No Categories found.");
 
@@ -38,7 +38,7 @@ namespace Online_Pizza_Shop.Controllers
         [HttpGet("{id}")]
         public async Task<ActionResult<Categories>> GetCategories(int id)
         {
-            var Category = await _pizzaRepository.GetPizzaByIdAsync(id);
+            var Category = await _categoryRepository.GetCategoryByIdAsync(id);
             if (Category == null)
                 return NotFound();
 
@@ -53,8 +53,8 @@ namespace Online_Pizza_Shop.Controllers
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);  
 
-            var updated = await _pizzaRepository.UpdatePizzaAsync(id, categoryDto);
-            if (!updated)
+            var updated = await _categoryRepository.UpdateCategoryAsync(id, categoryDto);
+            if (updated is not null)
                 return NotFound();
 
             return NoContent();
@@ -68,7 +68,7 @@ namespace Online_Pizza_Shop.Controllers
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
 
-            var createdPizza = await _pizzaRepository.AddPizzaAsync(categoryDto);
+            var createdPizza = await _categoryRepository.AddCategoryAsync(categoryDto);
             return CreatedAtAction(nameof(GetCategories), new { id = createdPizza.Id }, createdPizza);
         }
 
@@ -76,7 +76,7 @@ namespace Online_Pizza_Shop.Controllers
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteCategories(int id)
         {
-            var deleted = await _pizzaRepository.DeletePizzaAsync(id);
+            var deleted = await _categoryRepository.DeleteCategoryAsync(id);
             if (!deleted)
                 return NotFound();
 

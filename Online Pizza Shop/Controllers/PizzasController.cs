@@ -13,9 +13,9 @@ namespace Online_Pizza_Shop.Controllers
     [ApiController]
     public class PizzasController : ControllerBase
     {
-        private readonly IPizzaRepository<PizzaDataDto> _pizzaRepository;
+        private readonly IPizzaRepository _pizzaRepository;
 
-        public PizzasController(IPizzaRepository<PizzaDataDto> pizzaRepository)
+        public PizzasController(IPizzaRepository pizzaRepository)
         {
             this._pizzaRepository = pizzaRepository;
         }

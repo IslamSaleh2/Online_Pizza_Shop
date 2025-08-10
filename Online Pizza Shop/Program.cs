@@ -21,9 +21,10 @@ namespace Online_Pizza_Shop
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
             builder.Services.AddDbContext<PizzaShopContext>(op => op.UseSqlServer(builder.Configuration.GetConnectionString("SqlServerConnectionString")));
-            builder.Services.AddScoped(typeof(IPizzaRepository<>),typeof(PizzaService<>));
-            //builder.Services.AddScoped<IPizzaPriceCalculator, PizzaPriceCalculator>();
-            builder.Services.AddAutoMapper(typeof(PizzaShopMappingProfile));
+            builder.Services.AddScoped<IPizzaRepository, PizzaService>();
+            builder.Services.AddScoped<ICategoryRepository, CategoryService>();
+            builder.Services.AddScoped<IPizzaPriceCalculator, PizzaPriceCalculator>();
+            //builder.Services.AddAutoMapper(typeof(PizzaShopMappingProfile));
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
