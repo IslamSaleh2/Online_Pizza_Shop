@@ -37,6 +37,14 @@ namespace Online_Pizza_Shop.Services
 
             return pizza == null ? null : MapToDto(pizza);
         }
+        public async Task<Pizza> GetPizzaModelByIdAsync(int id)
+        {
+            var pizza = await _context.Pizzas
+                .Include(p => p.Category)
+                .FirstOrDefaultAsync(p => p.Id == id);
+
+            return pizza;
+        }
 
         public async Task<PizzaDataDto?> GetPizzaByNameAsync(string name)
         {
@@ -104,6 +112,7 @@ namespace Online_Pizza_Shop.Services
                 CategoriesId = pizza.CategoriesId
             };
         }
+       
 
 
     }

@@ -14,5 +14,6 @@ namespace Online_Pizza_Shop.Context
 
         public DbSet<Order> Orders { get; set; }
         public DbSet<OrderDetail> OrderDetails { get; set; }
+        public DbSet<ShoppingCart> ShoppingCart { get; set; } 
     }
 }

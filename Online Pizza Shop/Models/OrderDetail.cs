@@ -1,10 +1,11 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.AspNetCore.Mvc.ModelBinding;
+using Microsoft.EntityFrameworkCore;
+using Online_Pizza_Shop.DTOs;
 
 namespace Online_Pizza_Shop.Models
 {
-    public class OrderDetail
+    public class OrderDetail : BaseEntity
     {
-        public int OrderDetailId { get; set; }
         public int OrderId { get; set; }
         public int PizzaId { get; set; }
         public int Amount { get; set; }

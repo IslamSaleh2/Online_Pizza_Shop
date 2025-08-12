@@ -1,10 +1,14 @@
-﻿namespace Online_Pizza_Shop.Models
+﻿
+
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace Online_Pizza_Shop.Models
 {
-    public class ShoppingCartItem
+    [Table("ShoppingCartItems")]
+    public class ShoppingCartItem : BaseEntity
     {
-        public int ShoppingCartItemId { get; set; }
         public Pizza Pizza { get; set; }
         public int Amount { get; set; }
-        public string ShoppingCartId { get; set; }
+        public int ShoppingCartId { get; set; }
     }
 }

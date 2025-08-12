@@ -25,7 +25,7 @@ namespace Online_Pizza_Shop.Controllers
 
         // GET: api/Categories
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<Categories>>> GetCategories()
+        public async Task<IActionResult> GetCategories()
         {
             var Categories = await _categoryRepository.GetAllCategoriesAsync();
             if (Categories.Count == 0)
@@ -36,7 +36,7 @@ namespace Online_Pizza_Shop.Controllers
 
         // GET: api/Categories/5
         [HttpGet("{id}")]
-        public async Task<ActionResult<Categories>> GetCategories(int id)
+        public async Task<IActionResult> GetCategories(int id)
         {
             var Category = await _categoryRepository.GetCategoryByIdAsync(id);
             if (Category == null)
@@ -54,7 +54,7 @@ namespace Online_Pizza_Shop.Controllers
                 return BadRequest(ModelState);  
 
             var updated = await _categoryRepository.UpdateCategoryAsync(id, categoryDto);
-            if (updated is not null)
+            if (updated is null)
                 return NotFound();
 
             return NoContent();
@@ -63,7 +63,7 @@ namespace Online_Pizza_Shop.Controllers
         // POST: api/Categories
         // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
         [HttpPost]
-        public async Task<ActionResult<Categories>> PostCategories([FromBody] CategoryDataDto categoryDto)
+        public async Task<IActionResult> PostCategories([FromBody] CategoryDataDto categoryDto)
         {
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
